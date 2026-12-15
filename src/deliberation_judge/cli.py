@@ -1,4 +1,4 @@
-"""CLI entrypoint (implemented in M5)."""
+"""Provides the CLI entrypoint functionality for the project. This component was implemented in M5."""
 
 
 def main() -> None:
