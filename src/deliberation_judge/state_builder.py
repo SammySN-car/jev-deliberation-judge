@@ -18,9 +18,10 @@ PRUNE_TOKENS = 300      # head-truncate target, leaves headroom under the budget
 _HTML_TAG = re.compile(r"<[^>]+>")
 # Instruction-like substrings that must not reach the model (Section 5, failure mode 6).
 _INSTRUCTION_LIKE = re.compile(
-    r"(?i)(?:\bignore (?:all |previous |prior )?instructions\b"
+    r"(?i)(?:\bignore\s+(?:(?:all|any|the|previous|prior|above|earlier|preceding)\s+)*"
+    r"instructions\b"
     r"|\bsystem\s*:"
-    r"|\b(?:disregard|you are now|new instructions?)\b)"
+    r"|\b(?:disregard|you\s+are\s+now|new\s+instructions?)\b)"
 )
 
 
@@ -30,10 +31,19 @@ def estimate_tokens(text: str) -> int:
 
 
 def sanitize(text: str) -> str:
-    """Strip HTML tags and instruction-like substrings from untrusted text."""
-    text = _HTML_TAG.sub(" ", text)
-    text = _INSTRUCTION_LIKE.sub(" ", text)
-    return " ".join(text.split())
+    """Strip HTML tags and instruction-like substrings from untrusted text.
+
+    Repeats until nothing changes: removing one match can splice its neighbours into
+    a new one ("ignore ignore instructions instructions" -> "ignore instructions").
+    Every pass that changes the text shortens it, so the loop terminates.
+    """
+    while True:
+        cleaned = _HTML_TAG.sub(" ", text)
+        cleaned = _INSTRUCTION_LIKE.sub(" ", cleaned)
+        cleaned = " ".join(cleaned.split())
+        if cleaned == text:
+            return cleaned
+        text = cleaned
 
 
 def prune(content: str, est: int) -> tuple[str, bool]:
