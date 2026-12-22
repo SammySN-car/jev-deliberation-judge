@@ -13,7 +13,7 @@ import warnings
 
 TOKENS_PER_WORD = 1.3   # hermetic English estimate; no tokenizer load (Section 4)
 WARN_TOKENS = 320       # English-root state budget (Section 2b)
-PRUNE_TOKENS = 300       # head-truncate target, leaves headroom under the budget
+PRUNE_TOKENS = 300      # head-truncate target, leaves headroom under the budget
 
 _HTML_TAG = re.compile(r"<[^>]+>")
 # Instruction-like substrings that must not reach the model (Section 5, failure mode 6).
@@ -33,7 +33,7 @@ def sanitize(text: str) -> str:
     """Strip HTML tags and instruction-like substrings from untrusted text."""
     text = _HTML_TAG.sub(" ", text)
     text = _INSTRUCTION_LIKE.sub(" ", text)
-    return " ".join(text.split())          # collapse whitespace
+    return " ".join(text.split())
 
 
 def prune(content: str, est: int) -> tuple[str, bool]:
