@@ -12,4 +12,4 @@ Multi-agent deliberation judge: multiple blind framings of one state, evaluated 
 
 ## Not yet implemented
 
-State builder, backend wrapper, jurors, aggregators, CLI behavior. See milestones M1–M7 in `REFERENCE.md`.
+Backend wrapper, jurors, aggregators, CLI behavior. See milestones M1–M7 in `REFERENCE.md`.
