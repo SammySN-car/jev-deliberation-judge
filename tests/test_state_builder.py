@@ -65,3 +65,14 @@ def test_prune_sets_truncated():
 def test_precompute_false_ablation(sample_row):
     state = build_state(sample_row, precompute=False)
     assert set(state) == {"content"}
+
+
+def test_sanitize_keeps_angle_brackets_in_prose():
+    assert sanitize("I <3 you and 5 > 4 ok") == "I <3 you and 5 > 4 ok"
+    assert sanitize("<b>x</b><!-- a\nb --> <a href='z'>y</a>") == "x y"
+
+
+@pytest.mark.parametrize("missing", [None, float("nan")])
+def test_missing_comment_text_yields_empty_state(missing):
+    state = build_state({"id": "x", "comment_text": missing, "toxic": 0})
+    assert state == {"content": "", "char_len": 0, "truncated": False}
