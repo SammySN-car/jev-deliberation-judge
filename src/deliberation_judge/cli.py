@@ -1,8 +1,8 @@
-"""Provides the CLI entrypoint functionality for the project. This component was implemented in M5."""
+"""`judge` console entrypoint (behaviour lands in milestone M5)."""
 
 
 def main() -> None:
-    """Raises a SystemExit upon execution. The message provided is "judge CLI not implemented yet (milestone M5)". This indicates the judge CLI is not yet implemented."""
+    """Exit with a clear message until the M5 CLI is implemented."""
     raise SystemExit("judge CLI not implemented yet (milestone M5)")
 
 
